@@ -21,10 +21,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          pip install crccheck
           gh repo clone arduino-libraries/ArduinoIoTCloud /tmp/iotcloud -- --depth=1
           cp /tmp/iotcloud/extras/tools/lzss.* .
           cp /tmp/iotcloud/extras/tools/bin2ota.py .
           gcc -shared -fPIC -o lzss.so lzss.c
+
 
 
       - name: Convert .bin files to .ota
