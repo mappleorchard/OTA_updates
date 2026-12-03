@@ -31,20 +31,19 @@ jobs:
 
       - name: Convert .bin files to .ota
         run: |
-          for file in *.bin; do
-            [ -e "$file" ] || continue
+          find . -name "*.bin" | while read -r file; do
             base="${file%.bin}"
             python3 lzss.py --encode "$file" "${base}.lzss"
             python3 bin2ota.py UNOR4_WIFI "${base}.lzss" "${base}.ota"
-            rm "${base}.lzss"
+            rm -f "${base}.lzss"
           done
           rm -f lzss.* bin2ota.py
-
+          ls -la
 
       - name: Commit and push .ota file
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.ota
+          git add -A
           git diff --staged --quiet || git commit -m "Auto-generate .ota file"
           git push
