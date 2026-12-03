@@ -17,9 +17,10 @@ jobs:
 
       - name: Get Arduino OTA tools
         run: |
-          git clone --depth 1 https://github.com /tmp/iotcloud
+          gh repo clone arduino-libraries/ArduinoIoTCloud /tmp/iotcloud -- --depth=1
           cp /tmp/iotcloud/extras/tools/lzss.py .
           cp /tmp/iotcloud/extras/tools/bin2ota.py .
+
 
       - name: Convert .bin files to .ota
         run: |
