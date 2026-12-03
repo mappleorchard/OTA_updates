@@ -1,9 +1,11 @@
 name: Convert BIN to OTA
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '**.bin'
+
 
 permissions:
   contents: write
