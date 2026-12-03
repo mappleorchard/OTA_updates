@@ -1,0 +1,40 @@
+name: Convert BIN to OTA
+
+on:
+  push:
+    paths:
+      - '**.bin'
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Arduino OTA tools
+        run: |
+          curl -sL https://githubusercontent.com -o lzss.py
+          curl -sL https://githubusercontent.com -o bin2ota.py
+
+      - name: Convert .bin files to .ota
+        run: |
+          for file in *.bin; do
+            [ -e "$file" ] || continue
+            base="${file%.bin}"
+            python3 lzss.py --encode "$file" "${base}.lzss"
+            python3 bin2ota.py UNOR4_WIFI "${base}.lzss" "${base}.ota"
+            rm "${base}.lzss"
+          done
+          rm lzss.py bin2ota.py
+
+      - name: Commit and push .ota file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add *.ota
+          git diff --staged --quiet || git commit -m "Auto-generate .ota file"
+          git push
