@@ -20,9 +20,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh repo clone arduino-libraries/ArduinoIoTCloud /tmp/iotcloud -- --depth=1
-          cp /tmp/iotcloud/extras/tools/lzss.py .
+          cp /tmp/iotcloud/extras/tools/lzss.* .
           cp /tmp/iotcloud/extras/tools/bin2ota.py .
-
+          gcc -shared -fPIC -o lzss.so lzss.c
 
 
       - name: Convert .bin files to .ota
@@ -34,7 +34,8 @@ jobs:
             python3 bin2ota.py UNOR4_WIFI "${base}.lzss" "${base}.ota"
             rm "${base}.lzss"
           done
-          rm lzss.py bin2ota.py
+          rm -f lzss.* bin2ota.py
+
 
       - name: Commit and push .ota file
         run: |
