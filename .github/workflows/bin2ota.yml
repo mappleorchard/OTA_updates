@@ -34,7 +34,7 @@ jobs:
           find . -name "*.bin" | while read -r file; do
             base="${file%.bin}"
             python3 lzss.py --encode "$file" "${base}.lzss"
-            python3 bin2ota.py UNOR4_WIFI "${base}.lzss" "${base}.ota"
+            python3 bin2ota.py UNOR4WIFI "${base}.lzss" "${base}.ota"
             rm -f "${base}.lzss"
           done
           rm -f lzss.* bin2ota.py
