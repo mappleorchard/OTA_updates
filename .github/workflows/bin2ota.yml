@@ -15,10 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download Arduino OTA tools
+      - name: Get Arduino OTA tools
         run: |
-          curl -sL https://githubusercontent.com -o lzss.py
-          curl -sL https://githubusercontent.com -o bin2ota.py
+          git clone --depth 1 https://github.com /tmp/iotcloud
+          cp /tmp/iotcloud/extras/tools/lzss.py .
+          cp /tmp/iotcloud/extras/tools/bin2ota.py .
 
       - name: Convert .bin files to .ota
         run: |
@@ -34,7 +35,7 @@ jobs:
       - name: Commit and push .ota file
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.ota
           git diff --staged --quiet || git commit -m "Auto-generate .ota file"
           git push
